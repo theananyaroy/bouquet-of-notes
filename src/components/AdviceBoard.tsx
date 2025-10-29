@@ -122,15 +122,17 @@ export const AdviceBoard = () => {
         }}
       >
         {[...notes].reverse().map((note) => (
-
           <Draggable
             key={note.id}
             defaultPosition={{
               x: note.position_x || Math.random() * 300,
               y: note.position_y || Math.random() * 200,
             }}
-            onStart={() => {
-              // 🪄 Bring this note to the front
+            onStart={(e) => {
+              // 🪄 Prevent dragging when tapping the like button
+              const target = e.target as HTMLElement;
+              if (target.closest("button")) return false;
+
               setHighestZ((prev) => prev + 1);
               setZOrder((prev) => ({ ...prev, [note.id]: highestZ + 1 }));
             }}
